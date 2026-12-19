@@ -24,6 +24,8 @@
 #                            letters (automatic, applied, listed for checking)
 #   4. manual              : decisions in taxon_crosswalk_manual.csv (applied;
 #                            each row needs a reason and a published source).
+#                            A row with checklist_name = REJECT blocks any
+#                            automatic link for that GBIF species.
 #   (A pure "same epithet, different genus" rule was tested and rejected: it
 #    mostly paired unrelated species, e.g. Chamaeleo africanus / Eirenis africanus.)
 #
@@ -120,12 +122,18 @@ if (!file.exists(manual_file)) {
          manual_file)
 }
 man <- fread(manual_file)
+rejects <- man[checklist_name == "REJECT"]          # rows that BLOCK an automatic link
+man <- man[checklist_name != "REJECT"]
 if (nrow(man) > 0) {
   man <- merge(man, gbif_sp, by = c("group", "gbif_species"))
   links$manual <- man[, .(group, gbif_species, gbif_speciesKey, checklist_name, method = "manual")]
 }
 
 crosswalk <- unique(rbindlist(links, fill = TRUE))
+if (nrow(rejects) > 0) {
+  crosswalk <- crosswalk[!(paste(group, gbif_species) %in% paste(rejects$group, rejects$gbif_species) & method != "manual")]
+  message("Rejected automatic links: ", paste(rejects$gbif_species, collapse = ", "))
+}
 crosswalk <- merge(crosswalk, unique(cl[, .(group, checklist_name = name_source, checklist_id = cl_id)]),
                    by = c("group", "checklist_name"), all.x = TRUE)
 if (crosswalk[is.na(checklist_id), .N] > 0) warning("Some crosswalk targets are not on any checklist: ",

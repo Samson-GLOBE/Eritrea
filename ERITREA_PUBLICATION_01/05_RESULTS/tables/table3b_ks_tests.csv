@@ -1,0 +1,4 @@
+variable,median_all,median_sampled,KS_D,p_value
+Elevation (m),662,1554,0.384,0
+Annual rainfall (mm),323,494,0.376,0
+Mean annual temperature (°C),26.4,21.4,0.484,0

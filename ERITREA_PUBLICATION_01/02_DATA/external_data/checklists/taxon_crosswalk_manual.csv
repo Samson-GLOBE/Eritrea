@@ -1,5 +1,6 @@
 group,gbif_species,checklist_name,reason,source,decided_by,date
-Mammals,Canis aureus,Canis lupaster,African populations formerly assigned to golden jackal are the African golden wolf,"Koepfli et al. 2015, Current Biology 25: 2158-2165",Claude (proposed) - Samson to confirm,2026-12-19
-Mammals,Sousa chinensis,Sousa plumbea,Western Indian Ocean and Red Sea humpback dolphins split from S. chinensis,"Jefferson & Rosenbaum 2014, Marine Mammal Science 30: 1494-1541",Claude (proposed) - Samson to confirm,2026-12-19
-Birds,Emberiza tahapisi,Fringillaria tahapisi,Same species; Clements 2026 places African buntings in Fringillaria,Clements Checklist 2026 (via Avibase),Claude (proposed) - Samson to confirm,2026-12-19
-Birds,Emberiza flaviventris,Fringillaria flaviventris,Same species; Clements 2026 places African buntings in Fringillaria,Clements Checklist 2026 (via Avibase),Claude (proposed) - Samson to confirm,2026-12-19
+Mammals,Canis aureus,Canis lupaster,African populations formerly assigned to golden jackal are the African golden wolf,"Koepfli et al. 2015, Current Biology 25: 2158-2165",Samson (confirmed 2026-12-19),2026-12-19
+Mammals,Sousa chinensis,Sousa plumbea,Western Indian Ocean and Red Sea humpback dolphins split from S. chinensis,"Jefferson & Rosenbaum 2014, Marine Mammal Science 30: 1494-1541",Samson (confirmed 2026-12-19),2026-12-19
+Birds,Emberiza tahapisi,Fringillaria tahapisi,Same species; Clements 2026 places African buntings in Fringillaria,Clements Checklist 2026 (via Avibase),Samson (confirmed 2026-12-19),2026-12-19
+Birds,Emberiza flaviventris,Fringillaria flaviventris,Same species; Clements 2026 places African buntings in Fringillaria,Clements Checklist 2026 (via Avibase),Samson (confirmed 2026-12-19),2026-12-19
+Mammals,Philantomba monticola,REJECT,"Automatic link to Ourebia ourebi rejected: single 1833 record, blue duiker is a different species; synonym rule not verifiable",Decision D-020,Samson (accepted Claude's recommendation),2026-12-19

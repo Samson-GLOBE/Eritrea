@@ -1,0 +1,17 @@
+variable,band,area_cells,pct_area,sampled_cells,pct_sampled_cells,records,pct_records,sampling_ratio
+Elevation (m),<500,52786,36.8,165,23.1,1033,13,0.63
+Elevation (m),500-1000,50721,35.3,112,15.7,619,7.8,0.44
+Elevation (m),1000-1500,19923,13.9,67,9.4,937,11.8,0.68
+Elevation (m),1500-2000,14141,9.8,147,20.6,1112,13.9,2.1
+Elevation (m),2000-2500,5677,4,205,28.8,4190,52.5,7.2
+Elevation (m),>2500,370,0.3,17,2.4,83,1,8
+Annual rainfall (mm),<100,4959,3.5,12,1.7,38,0.5,0.49
+Annual rainfall (mm),100-200,19022,13.2,9,1.3,25,0.3,0.1
+Annual rainfall (mm),200-400,66010,46,173,24.3,1119,14,0.53
+Annual rainfall (mm),400-600,36111,25.1,351,49.2,5284,66.3,1.96
+Annual rainfall (mm),>600,17516,12.2,168,23.6,1508,18.9,1.93
+Mean annual temperature (°C),<18,1982,1.4,91,12.8,3069,38.5,9.14
+Mean annual temperature (°C),18-22,18518,12.9,297,41.7,2763,34.7,3.23
+Mean annual temperature (°C),22-26,43038,30,212,29.7,1508,18.9,0.99
+Mean annual temperature (°C),26-30,76866,53.5,102,14.3,598,7.5,0.27
+Mean annual temperature (°C),>30,3214,2.2,11,1.5,36,0.5,0.68

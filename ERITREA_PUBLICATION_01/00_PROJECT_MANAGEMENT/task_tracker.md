@@ -16,8 +16,10 @@ Statuses: NOT STARTED · IN PROGRESS · WAITING FOR USER · WAITING FOR DATA · 
 | 12 | Figure 1 (records per decade), Figure 2 (0.5-degree grid), Table 1 (historical-only) | Claude | NEEDS REVIEW | 04_figures_time_space.R |
 | 13 | Check sources of the 2010s reptile and amphibian peaks | Claude | COMPLETED | 96% of post-2010 herp records = CAS Herpetology (California Academy of Sciences) specimens, i.e. one institution |
 | 10 | Confirm journal choice and check URJC/ULisboa APC agreements | Samson | NOT STARTED | Ask the library |
-| 14 | Taxonomic reconciliation (D-016) | Claude | NEEDS REVIEW | 06_reconcile_names.R; Samson to confirm D-019, decide D-020 |
-| 15 | Completeness table (07_completeness.R) | Claude | NEEDS REVIEW | Final once D-019/D-020 are confirmed |
+| 14 | Taxonomic reconciliation (D-016) | Claude | COMPLETED | D-019 accepted, D-020 rejected |
+| 15 | Completeness table (07_completeness.R) | Claude | COMPLETED | Table 2 final for this data version |
 | 16 | Plants: 387 GBIF species listed by WCVP for Ethiopia but not Eritrea - candidate checklist additions | Claude | NOT STARTED | Discussion point; needs expert verification, no claims yet |
-| 17 | RQ3 environmental coverage (elevation, climate) + sampbias | Claude | NOT STARTED | Next |
-| 18 | Move working folder into the GitHub Desktop clone | Samson | NOT STARTED | Steps in chat 2026-12-19 |
+| 17 | RQ3 environmental coverage + sampbias (08_environmental_coverage.R) | Claude | NEEDS REVIEW | Samson to run locally; restyle sampbias figure later |
+| 19 | Literature round 2 (Scholar, OpenAlex, Scopus) + read closest studies | Claude | NOT STARTED | Next |
+| 20 | Outline the manuscript (results now cover RQ2-RQ4) | Claude + Samson | NOT STARTED | |
+| 18 | Move working folder into the GitHub Desktop clone | Samson | COMPLETED | Results identical |

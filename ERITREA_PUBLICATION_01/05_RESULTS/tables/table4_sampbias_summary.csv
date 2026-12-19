@@ -1,0 +1,5 @@
+bias_factor,posterior_mean_w,ci95_low,ci95_high
+roads,0.1438,0.1393,0.1485
+cities,0.0274,0.0263,0.0286
+waterbodies,0.0056,0.005,0.0063
+airports,0.011,0.0103,0.0118

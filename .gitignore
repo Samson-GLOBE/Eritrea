@@ -15,3 +15,4 @@ ERITREA_PUBLICATION_01/02_DATA/external_data/*.tif
 
 # Large re-downloadable checklist sources
 ERITREA_PUBLICATION_01/02_DATA/external_data/checklists/raw/MDD_*.csv
+ERITREA_PUBLICATION_01/02_DATA/external_data/env/

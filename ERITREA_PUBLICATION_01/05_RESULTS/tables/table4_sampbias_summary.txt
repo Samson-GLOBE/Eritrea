@@ -1,0 +1,6 @@
+               bias_weight      std_dev
+w_roads        0.143757175 2.339577e-03
+w_cities       0.027407173 5.956867e-04
+w_waterbodies  0.005609498 3.114611e-04
+w_airports     0.011038955 3.890456e-04
+hp_rate       26.210200205 1.103168e+01
