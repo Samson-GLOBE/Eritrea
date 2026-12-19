@@ -25,3 +25,15 @@
 | dup_flag | same species + coordinates (4 dp) + date |
 | excluded, exclusion_reason | 0/1 + text, one reason per record |
 | on_checklist | species matched to the national checklist after name harmonisation |
+
+## Note on GBIF keys (2026)
+GBIF's backbone now uses alphanumeric keys (e.g. speciesKey `TVGD` for *Chelonia mydas*). Always read speciesKey and usageKey as **text**, never as numbers.
+
+## Checklist files (02_DATA/external_data/checklists/)
+| Column | Meaning |
+|---|---|
+| group | Mammals / Reptiles / Vascular plants (birds, amphibians pending) |
+| name_source | name exactly as in the source checklist |
+| status | certain (native, confirmed) / uncertain / introduced / extinct |
+| speciesKey, canonicalName, matchType | GBIF backbone match (cached in gbif_name_match_cache.csv) |
+| gbif_matched | TRUE if matched to a species-level GBIF key (EXACT or FUZZY) |
