@@ -1,0 +1,14 @@
+group,species_with_dated_records,species_recorded_before_1991,historical_only,pct_historical_only
+Birds,495,315,54,17.1
+Vascular plants,2145,2109,1976,93.7
+Insects,303,279,262,93.9
+Molluscs,251,236,203,86
+Fishes,566,533,429,80.5
+Mammals,72,56,49,87.5
+Reptiles,45,21,10,47.6
+Amphibians,14,11,4,36.4
+Other arthropods,122,117,116,99.1
+Other animals,93,92,91,98.9
+Algae & bryophytes,123,70,59,84.3
+Fungi,153,123,118,95.9
+ALL GROUPS,4382,3962,3371,85.1

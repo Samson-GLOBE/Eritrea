@@ -1,0 +1,14 @@
+# Never commit credentials
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+# Raw and large data stay out of git (cited by DOI instead)
+ERITREA_PUBLICATION_01/02_DATA/raw/*
+!ERITREA_PUBLICATION_01/02_DATA/raw/.gitkeep
+*.zip
+# Processed data are rebuilt by the scripts (02-04); keep them out of git
+ERITREA_PUBLICATION_01/02_DATA/processed/*
+!ERITREA_PUBLICATION_01/02_DATA/processed/.gitkeep
+# Large external downloads
+ERITREA_PUBLICATION_01/02_DATA/external_data/*.tif

@@ -1,0 +1,7 @@
+set,realm,records,species
+species_core,land_fresh,26116,4093
+species_core,marine,5365,1476
+species_core,marine_fresh,195,35
+spatial_land,land_fresh,8856,1857
+spatial_land,marine_fresh,51,22
+spatial_marine,marine,2296,1017
