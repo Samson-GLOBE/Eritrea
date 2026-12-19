@@ -1,0 +1,18 @@
+name_source,kingdom_hint,group,status,source,usageKey,speciesKey,canonicalName,species,matchType,gbif_status,gbif_rank,confidence,match_date,gbif_matched
+Amnirana galamensis,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),CVZR,6MN4X,Amnirana galamensis,Hylarana galamensis,EXACT,SYNONYM,SPECIES,100,2026-12-19,TRUE
+Hemisus marmoratus,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),3KT3Z,3KT3Z,Hemisus marmoratus,Hemisus marmoratus,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Hoplobatrachus occipitalis,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),6MBTP,6MBTP,Hoplobatrachus occipitalis,Hoplobatrachus occipitalis,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Kassina somalica,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),3R3K7,3R3K7,Kassina somalica,Kassina somalica,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Pelophylax demarchii,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),76CJ9,76CJ9,Pelophylax demarchii,Pelophylax demarchii,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Ptychadena anchietae,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4Q9PV,4Q9PV,Ptychadena anchietae,Ptychadena anchietae,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Ptychadena mascareniensis,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4Q9QX,4Q9QX,Ptychadena mascareniensis,Ptychadena mascareniensis,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Ptychadena oxyrhynchus,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4Q9R8,4Q9R8,Ptychadena oxyrhynchus,Ptychadena oxyrhynchus,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Ptychadena schillukorum,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4Q9RG,4Q9RG,Ptychadena schillukorum,Ptychadena schillukorum,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Ptychadena tellinii,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4Q9RS,4Q9RS,Ptychadena tellinii,Ptychadena tellinii,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Sclerophrys asmarae,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4VQ85,4VQ85,Sclerophrys asmarae,Sclerophrys asmarae,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Sclerophrys pentoni,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4VQ8Y,4VQ8Y,Sclerophrys pentoni,Sclerophrys pentoni,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Sclerophrys regularis,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4VQ95,4VQ95,Sclerophrys regularis,Sclerophrys regularis,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Sclerophrys xeros,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),4VQ9G,4VQ9G,Sclerophrys xeros,Sclerophrys xeros,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Tomopterna cryptotis,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),7CGP6,7CGP6,Tomopterna cryptotis,Tomopterna cryptotis,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Tomopterna kachowskii,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),57DRG,57DRG,Tomopterna kachowskii,Tomopterna kachowskii,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE
+Xenopus clivii,Animalia,Amphibians,certain,AmphibiaWeb (saved 2026-12-19),5CBBV,5CBBV,Xenopus clivii,Xenopus clivii,EXACT,ACCEPTED,SPECIES,100,2026-12-19,TRUE

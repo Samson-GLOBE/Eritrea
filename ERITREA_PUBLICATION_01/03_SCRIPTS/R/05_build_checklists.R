@@ -16,9 +16,10 @@
 #               (saved HTML page, 2026-12-19, 94 species)
 #   Plants    : World Checklist of Vascular Plants (WCVP, Kew), TDWG area ERI,
 #               file dated 2026-06-04; native vs introduced vs doubtful kept
-#   Birds     : Avibase (Clements 2026), 588 species — WAITING: needs a manual
-#               browser download (site blocks scripts)
-#   Amphibians: WAITING: needs a manual browser download
+#   Birds     : Avibase checklist for Eritrea (Clements 2026 taxonomy), saved
+#               manually in a browser on 2026-12-19 (588 species). "Rare/Accidental"
+#               = vagrant (not in main denominator); "Introduced species" = introduced
+#   Amphibians: AmphibiaWeb country query "Eritrea", saved manually 2026-12-19 (17 species)
 #
 # OUTPUT: 02_DATA/external_data/checklists/checklist_<group>.csv
 #         02_DATA/external_data/checklists/checklists_harmonised.csv
@@ -56,7 +57,7 @@ rdb_file <- file.path(raw_dir, "reptile_database_search_Eritrea_2026-12-19.html"
 rdb_txt  <- paste(readLines(rdb_file, encoding = "UTF-8", warn = FALSE), collapse = "\n")
 rdb_names <- unique(regmatches(rdb_txt, gregexpr("<em>[A-Z][a-z]+ [a-z-]+</em>", rdb_txt))[[1]])
 rdb_names <- gsub("</?em>", "", rdb_names)
-n_expected <- as.integer(sub(".*Species found: ([0-9]+).*", "\\1", rdb_txt))
+n_expected <- as.integer(sub("(?s).*Species found: ([0-9]+).*", "\\1", rdb_txt, perl = TRUE))
 if (length(rdb_names) != n_expected) warning("Reptile names parsed (", length(rdb_names),
                                              ") differ from page total (", n_expected, ")")
 lists$reptiles <- data.table(group = "Reptiles", name_source = rdb_names, status = "certain",
@@ -92,10 +93,34 @@ plants[, status := fcase(extinct == 1, "extinct", location_doubtful == 1, "uncer
 lists$plants <- plants[, .(group = "Vascular plants", name_source = taxon_name, status,
                            kingdom_hint = "Plantae", source = "WCVP (Kew), file 2026-06-04, area ERI")]
 
-# ---- 4. Birds and amphibians: added when the manual downloads exist -------------------
-# (code will be added once the files are in raw/)
+# ---- 4. Birds: Avibase page saved in a browser ---------------------------------------
+avi_file <- file.path(raw_dir, "avibase_Eritrea_2026-12-19.html")
+if (file.exists(avi_file)) {
+  avi <- paste(readLines(avi_file, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  rows <- regmatches(avi, gregexpr('<tr class="highlight1"><td>.*?</td><td><a [^>]*><i>.*?</i></a></td><td>.*?</td></tr>', avi, perl = TRUE))[[1]]
+  sci  <- sub('.*<i>(.*?)</i>.*', "\\1", rows, perl = TRUE)
+  stat <- trimws(gsub("<[^>]+>", " ", sub('.*</a></td><td>(.*?)</td></tr>$', "\\1", rows, perl = TRUE)))
+  n_avi <- as.integer(sub("(?s).*Number of species: ([0-9]+).*", "\\1", avi, perl = TRUE))
+  if (length(sci) != n_avi) warning("Bird names parsed (", length(sci), ") differ from page total (", n_avi, ")")
+  lists$birds <- data.table(group = "Birds", name_source = sci,
+    status = fifelse(grepl("Rare/Accidental", stat), "vagrant",
+             fifelse(grepl("Introduced", stat), "introduced", "certain")),
+    kingdom_hint = "Animalia", source = "Avibase, Clements 2026 (saved 2026-12-19)")
+} else message("Bird checklist file not found - birds skipped")
 
-# ---- 5. Harmonise names with the GBIF backbone (cached) ------------------------------
+# ---- 5. Amphibians: AmphibiaWeb page saved in a browser ---------------------------------
+aw_file <- file.path(raw_dir, "amphibiaweb_Eritrea_2026-12-19.html")
+if (file.exists(aw_file)) {
+  aw <- paste(readLines(aw_file, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  aw_names <- regmatches(aw, gregexpr('where-genus=[A-Za-z]+&amp;where-species=[a-z-]+">[A-Z][a-z]+ [a-z-]+</a>', aw))[[1]]
+  aw_names <- unique(sub('.*">(.*)</a>$', "\\1", aw_names))
+  n_aw <- as.integer(sub("(?s).*Number of matches(</b>)?\\s*:\\s*([0-9]+).*", "\\2", aw, perl = TRUE))
+  if (length(aw_names) != n_aw) warning("Amphibian names parsed (", length(aw_names), ") differ from page total (", n_aw, ")")
+  lists$amphibians <- data.table(group = "Amphibians", name_source = aw_names, status = "certain",
+    kingdom_hint = "Animalia", source = "AmphibiaWeb (saved 2026-12-19)")
+} else message("Amphibian checklist file not found - amphibians skipped")
+
+# ---- 6. Harmonise names with the GBIF backbone (cached) ------------------------------
 cl <- rbindlist(lists)
 cache_file <- file.path(cl_dir, "gbif_name_match_cache.csv")
 cache <- if (file.exists(cache_file)) fread(cache_file, colClasses = "character") else
@@ -130,12 +155,13 @@ fwrite(cl, file.path(cl_dir, "checklists_harmonised.csv"))
 src <- data.table(
   group = c("Mammals", "Reptiles", "Vascular plants", "Birds", "Amphibians"),
   source = c("Mammal Diversity Database v2.5", "The Reptile Database", "World Checklist of Vascular Plants",
-             "Avibase (Clements 2026)", "to be decided"),
+             "Avibase (Clements 2026 taxonomy)", "AmphibiaWeb"),
   identifier = c("doi:10.5281/zenodo.21654811", "reptile-database.reptarium.cz advanced search location=Eritrea",
                  "sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip (2026-06-04), TDWG L3 = ERI",
-                 "avibase.bsc-eoc.org/checklist.jsp?region=ER", NA),
-  accessed = c("2026-12-19", "2026-12-19", "2026-12-19", NA, NA),
-  licence = c("CC BY 4.0", "check terms before redistribution", "CC BY 4.0", "check terms", NA))
+                 "avibase.bsc-eoc.org/checklist.jsp?region=ER (page saved in browser)",
+                 "amphibiaweb.org/cgi/amphib_query?rel-isocc=like&where-isocc=Eritrea (page saved in browser)"),
+  accessed = rep("2026-12-19", 5),
+  licence = c("CC BY 4.0", "check terms before redistribution", "CC BY 4.0", "check terms", "check terms"))
 fwrite(src, file.path(cl_dir, "checklist_sources.csv"))
 
 cat("\n================ CHECKLISTS ================\n")

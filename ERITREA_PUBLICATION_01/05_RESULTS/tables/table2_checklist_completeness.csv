@@ -1,10 +1,16 @@
 group,checklist_status,checklist_species,known_in_gbif,pct_known,georeferenced,pct_georeferenced,recorded_since_1991,pct_since_1991
-Vascular plants,certain,1831,1454,79.4,761,41.6,111,6.1
-Vascular plants,introduced,196,107,54.6,47,24,21,10.7
+Vascular plants,certain,1838,1459,79.4,762,41.5,111,6
+Vascular plants,introduced,197,108,54.8,48,24.4,21,10.7
 Vascular plants,uncertain,5,3,60,1,20,1,20
-Vascular plants,GBIF species NOT on checklist,,725,,,,,
-Reptiles,certain,94,49,52.1,30,31.9,27,28.7
-Reptiles,GBIF species NOT on checklist,,18,,,,,
-Mammals,certain,105,53,50.5,23,21.9,16,15.2
+Vascular plants,GBIF species NOT on checklist,,720,,,,,
+Reptiles,certain,94,50,53.2,31,33,28,29.8
+Reptiles,GBIF species NOT on checklist,,17,,,,,
+Birds,certain,499,442,88.6,412,82.6,409,82
+Birds,introduced,3,3,100,3,100,3,100
+Birds,vagrant,86,28,32.6,22,25.6,24,27.9
+Birds,GBIF species NOT on checklist,,31,,,,,
+Mammals,certain,107,56,52.3,24,22.4,17,15.9
 Mammals,uncertain,18,4,22.2,3,16.7,2,11.1
-Mammals,GBIF species NOT on checklist,,27,,,,,
+Mammals,GBIF species NOT on checklist,,24,,,,,
+Amphibians,certain,17,10,58.8,7,41.2,7,41.2
+Amphibians,GBIF species NOT on checklist,,10,,,,,

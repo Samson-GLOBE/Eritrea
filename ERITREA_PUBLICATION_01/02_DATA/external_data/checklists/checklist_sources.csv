@@ -2,5 +2,5 @@ group,source,identifier,accessed,licence
 Mammals,Mammal Diversity Database v2.5,doi:10.5281/zenodo.21654811,2026-12-19,CC BY 4.0
 Reptiles,The Reptile Database,reptile-database.reptarium.cz advanced search location=Eritrea,2026-12-19,check terms before redistribution
 Vascular plants,World Checklist of Vascular Plants,"sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip (2026-06-04), TDWG L3 = ERI",2026-12-19,CC BY 4.0
-Birds,Avibase (Clements 2026),avibase.bsc-eoc.org/checklist.jsp?region=ER,,check terms
-Amphibians,to be decided,,,
+Birds,Avibase (Clements 2026 taxonomy),avibase.bsc-eoc.org/checklist.jsp?region=ER (page saved in browser),2026-12-19,check terms
+Amphibians,AmphibiaWeb,amphibiaweb.org/cgi/amphib_query?rel-isocc=like&where-isocc=Eritrea (page saved in browser),2026-12-19,check terms

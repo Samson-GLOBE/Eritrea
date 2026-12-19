@@ -1,0 +1,14 @@
+group,checklist_name,gbif_species,gbif_speciesKey,method,checklist_id
+Birds,Fringillaria flaviventris,Emberiza flaviventris,39FT3,manual,NAME:Fringillaria flaviventris
+Birds,Fringillaria tahapisi,Emberiza tahapisi,39FTV,manual,NAME:Fringillaria tahapisi
+Mammals,Alcelaphus buselaphus,Alcelaphus tora,L7YSB,mammals_mdd_nominal,BHBY
+Mammals,Canis lupaster,Canis aureus,QLX7,manual,QLXK
+Mammals,Ourebia ourebi,Philantomba monticola,4G5BY,mammals_mdd_nominal,4B9DC
+Mammals,Sousa plumbea,Sousa chinensis,4YDGF,manual,4YDGH
+Reptiles,Acanthocercus annectans,Acanthocercus annectens,LVYDX,spelling_variant,87LQQ
+Vascular plants,Asplenium adiantum-nigrum,Asplenium pumilum,5W6VM,plants_wcvp_synonym,HJR5
+Vascular plants,Atriplex pumilio,Atriplex prostrata,JLMY,plants_wcvp_synonym,JLN9
+Vascular plants,Halocnemum strobilaceum,Salicornia fruticosa,6XB68,plants_wcvp_synonym,3JF32
+Vascular plants,Kohautia attenuata,Kohautia aspera,3RC2L,plants_wcvp_synonym,CDJPL
+Vascular plants,Orobanche ramosa,Phelipanche ramosa,4FYYT,plants_wcvp_synonym,NAME:Orobanche ramosa
+Vascular plants,Zygophyllum coccineum,Tetraena coccinea,55M43,plants_wcvp_synonym,NAME:Zygophyllum coccineum
