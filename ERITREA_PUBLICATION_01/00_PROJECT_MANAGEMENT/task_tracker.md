@@ -19,7 +19,10 @@ Statuses: NOT STARTED · IN PROGRESS · WAITING FOR USER · WAITING FOR DATA · 
 | 14 | Taxonomic reconciliation (D-016) | Claude | COMPLETED | D-019 accepted, D-020 rejected |
 | 15 | Completeness table (07_completeness.R) | Claude | COMPLETED | Table 2 final for this data version |
 | 16 | Plants: 387 GBIF species listed by WCVP for Ethiopia but not Eritrea - candidate checklist additions | Claude | NOT STARTED | Discussion point; needs expert verification, no claims yet |
-| 17 | RQ3 environmental coverage + sampbias (08_environmental_coverage.R) | Claude | NEEDS REVIEW | Samson to run locally; restyle sampbias figure later |
-| 19 | Literature round 2 (Scholar, OpenAlex, Scopus) + read closest studies | Claude | NOT STARTED | Next |
-| 20 | Outline the manuscript (results now cover RQ2-RQ4) | Claude + Samson | NOT STARTED | |
+| 17 | RQ3 environmental coverage + sampbias (08) | Claude | COMPLETED | Fig. 4 restyled |
+| 19 | Literature round 2 | Claude | COMPLETED | Consensus, SciSpace, Crossref; 45 DOIs verified (literature_database.csv) |
+| 20 | Manuscript draft | Claude | COMPLETED | 06_MANUSCRIPT/manuscript_draft.docx (built by build_manuscript.py) |
+| 21 | RQ1 provenance (09) + sensitivity (10) | Claude | COMPLETED | 0 Eritrean publishers; 98.6% outside Africa; results robust |
+| 22 | Critical review | Claude | COMPLETED | 07_PUBLICATION/critical_review.md; 3 Critical items need Samson |
+| 23 | Author details, public code DOI, AI disclosure, final read, submission | Samson | WAITING FOR USER | See 07_PUBLICATION/submission_checklist.md |
 | 18 | Move working folder into the GitHub Desktop clone | Samson | COMPLETED | Results identical |

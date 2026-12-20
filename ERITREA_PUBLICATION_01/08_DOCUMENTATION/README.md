@@ -5,7 +5,7 @@ Part of the **Eritrea Eco-Intelligence** research programme (Samson; GLOBE Erasm
 **Working title (revised 2026-11-21):**
 *What do open biodiversity data know about Eritrea? Spatial, temporal, taxonomic and environmental gaps in GBIF-mediated occurrence records*
 
-**Status:** Triage complete. Decision = MODIFY and proceed (see `00_PROJECT_MANAGEMENT/decision_log.md`).
+**Status (2026-12-20):** Analyses complete; manuscript draft and submission package ready; waiting for author details, code DOI and final author read (see `07_PUBLICATION/submission_checklist.md`).
 
 ## Folder map
 | Folder | Contents |
@@ -32,4 +32,5 @@ Part of the **Eritrea Eco-Intelligence** research programme (Samson; GLOBE Erasm
 ## How to run (once the data are downloaded)
 1. Open `ERITREA_PUBLICATION_01.Rproj` in RStudio.
 2. Run `03_SCRIPTS/data_download/01_gbif_download.R` (needs GBIF credentials in `.Renviron`; see the script header).
-3. Run the remaining scripts in numeric order.
+3. Run the remaining scripts in numeric order (see `reproducibility.md`).
+4. Rebuild the manuscript: `python 06_MANUSCRIPT/build_manuscript.py` (needs pandoc).

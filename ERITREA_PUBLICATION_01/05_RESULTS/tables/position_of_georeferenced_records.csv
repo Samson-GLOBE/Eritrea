@@ -1,0 +1,5 @@
+position,N
+,21617
+land,17266
+offshore_or_near_border_<=200km,1222
+far_away_>200km_georef_error,110

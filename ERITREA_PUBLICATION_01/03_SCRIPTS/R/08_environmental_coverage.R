@@ -30,7 +30,7 @@
 #         05_RESULTS/tables/table3b_ks_tests.csv
 #         05_RESULTS/tables/table4_sampbias_summary.csv
 #         05_RESULTS/figures/fig3_environmental_coverage.(png|pdf)
-#         05_RESULTS/figures/figS_sampbias_effects.png
+#         05_RESULTS/figures/fig4_accessibility_bias.(png|pdf)
 # =============================================================================
 
 needed <- c("data.table", "sf", "terra", "geodata", "sampbias", "ggplot2", "scales", "patchwork", "here")
@@ -156,9 +156,41 @@ tab4 <- rbindlist(lapply(w_cols, function(w) data.table(
   bias_factor = sub("^w_", "", w), posterior_mean_w = round(mean(post[[w]]), 4),
   ci95_low = round(quantile(post[[w]], 0.025), 4), ci95_high = round(quantile(post[[w]], 0.975), 4))))
 fwrite(tab4, file.path(tab_dir, "table4_sampbias_summary.csv"))
-png(file.path(fig_dir, "figS_sampbias_effects.png"), width = 16, height = 10, units = "cm", res = 300)
-print(plot(sb))
-dev.off()
+# Publication figure: (a) posterior weights with 95% intervals; (b) predicted
+# relative sampling rate vs distance, rate(d) = exp(-w * d), d in km
+# (sampbias rescales distances by 1000, i.e. metres -> km).
+FAC_COL <- c(roads = "#257de0", cities = "#f47230", airports = "#00b894", waterbodies = "#f2a600")
+tab4[, bias_factor := factor(bias_factor, levels = tab4[order(posterior_mean_w), bias_factor])]
+tab4[, halving_km := round(log(2) / posterior_mean_w, 1)]
+pa <- ggplot(tab4, aes(posterior_mean_w, bias_factor, colour = bias_factor)) +
+  geom_errorbarh(aes(xmin = ci95_low, xmax = ci95_high), height = 0.25, linewidth = 0.6) +
+  geom_point(size = 2.4) +
+  scale_colour_manual(values = FAC_COL, guide = "none") +
+  labs(x = "Posterior weight w (per km)", y = NULL, title = "a") +
+  theme_minimal(base_size = 9) +
+  theme(text = element_text(colour = INK), axis.text = element_text(colour = INK2),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold", size = 10))
+curves <- tab4[, .(d = seq(0, 60, by = 0.5)), by = .(bias_factor, posterior_mean_w)]
+curves[, rel_rate := exp(-posterior_mean_w * d)]
+pb <- ggplot(curves, aes(d, rel_rate, colour = bias_factor)) +
+  geom_line(linewidth = 0.8) +
+  geom_text(data = curves[d == 60], aes(x = 61.5, label = bias_factor), hjust = 0, size = 2.8,
+            colour = INK2, show.legend = FALSE) +
+  scale_x_continuous(limits = c(0, 82), breaks = seq(0, 60, 20)) +
+  scale_colour_manual(values = FAC_COL, guide = "none") +
+  scale_y_continuous(labels = percent, limits = c(0, 1.05)) +
+  labs(x = "Distance from feature (km)", y = "Relative sampling rate", title = "b") +
+  theme_minimal(base_size = 9) +
+  theme(text = element_text(colour = INK), axis.text = element_text(colour = INK2),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold", size = 10))
+figS <- (pa | pb) + plot_annotation(caption = paste0(
+  "sampbias model (0.05-degree grid; Natural Earth roads, cities, airports, waterbodies).\n",
+  "Relative rate = exp(-w d); distance at which the rate halves: roads ",
+  tab4[bias_factor == "roads", halving_km], " km, cities ", tab4[bias_factor == "cities", halving_km], " km."),
+  theme = theme(plot.caption = element_text(colour = INK2, hjust = 0, size = 7)))
+ggsave(file.path(fig_dir, "fig4_accessibility_bias.png"), figS, width = 17, height = 8, units = "cm", dpi = 300, bg = "white")
+ggsave(file.path(fig_dir, "fig4_accessibility_bias.pdf"), figS, width = 17, height = 8, units = "cm", bg = "white")
+fwrite(tab4, file.path(tab_dir, "table4_sampbias_summary.csv"))
 
 cat("\n================ ENVIRONMENTAL COVERAGE (RQ3) ================\n")
 print(tab3[, .(variable, band, pct_area, pct_sampled_cells, pct_records, sampling_ratio)])

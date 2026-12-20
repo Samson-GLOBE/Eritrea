@@ -1,0 +1,14 @@
+scenario,records,sampled_cells,pct_sampled_cells_below_1000m,pct_area_below_1000m,KS_D_elevation,KS_D_rainfall,KS_D_temperature,cells,pct_cells_empty,pct_records_top5pct_cells,species_old,historical_only,pct_historical_only
+S1 uncertainty <= 5 km,8766,690,38.6,72.1,0.388,0.38,0.49,,,,,,
+S1 uncertainty <= 10 km (MAIN),8907,713,38.8,72.1,0.384,0.376,0.484,,,,,,
+S1 uncertainty <= 25 km,9135,723,39.4,72.1,0.379,0.376,0.481,,,,,,
+S1 no uncertainty filter,9385,747,40.2,72.1,0.372,0.367,0.478,,,,,,
+S2 whole-degree coordinates removed,8900,710,38.7,72.1,0.387,0.379,0.486,,,,,,
+S3 preserved specimens only,2519,450,41.6,72.1,0.35,0.354,0.488,,,,,,
+S3 human observations only,6120,191,37.2,72.1,0.426,0.408,0.517,,,,,,
+S4 grid 0.5 degree,,,,,,,,79,35.4,71.4,,,
+S4 grid 1 degree,,,,,,,,26,26.9,71.1,,,
+S5 cut-off year 1980,,,,,,,,,,,3794,2787,73.5
+S5 cut-off year 1990,,,,,,,,,,,3962,3371,85.1
+S5 cut-off year 2000,,,,,,,,,,,4156,3706,89.2
+S6 species with >= 5 records up to 1990,,,,,,,,,,,1213,939,77.4

@@ -1,0 +1,26 @@
+group,speciesKey,species,cl_key,link_method,any_record,georeferenced,recent,last_year,n_records
+Mammals,43JSB,Miniopterus inflatus,43JSB,,TRUE,FALSE,FALSE,1943,17
+Mammals,T3YQQ,Strepsiceros chora,T3YQQ,,TRUE,FALSE,FALSE,1901,11
+Mammals,4RM6W,Rattus rattus,4RM6W,,TRUE,FALSE,FALSE,1951,6
+Mammals,53G64,Suncus murinus,53G64,,TRUE,TRUE,FALSE,1898,6
+Mammals,9FZ6,Acomys louisae,9FZ6,,TRUE,FALSE,FALSE,1958,6
+Mammals,4FKFS,Phacochoerus aethiopicus,4FKFS,,TRUE,FALSE,FALSE,1921,5
+Mammals,69VWT,Chlorocebus pygerythrus,69VWT,,TRUE,FALSE,FALSE,1966,4
+Mammals,787MZ,Potamochoerus porcus,787MZ,,TRUE,FALSE,FALSE,1910,4
+Mammals,35JVB,Diceros bicornis,35JVB,,TRUE,FALSE,FALSE,,3
+Mammals,4RM7G,Rattus tanezumi,4RM7G,,TRUE,TRUE,FALSE,1951,3
+Mammals,Q9XD,Camelus dromedarius,Q9XD,,TRUE,TRUE,TRUE,2023,3
+Mammals,4B7JY,Otomops martiensseni,4B7JY,,TRUE,FALSE,TRUE,2003,2
+Mammals,7V4X4,Gerbillus pyramidum,7V4X4,,TRUE,FALSE,FALSE,1958,2
+Mammals,H3SD,Arvicanthis ansorgei,H3SD,,TRUE,FALSE,TRUE,1999,2
+Mammals,H3SL,Arvicanthis neumanni,H3SL,,TRUE,FALSE,FALSE,1943,2
+Mammals,3W28F,Lophiomys imhausi,3W28F,,TRUE,FALSE,FALSE,,1
+Mammals,4G5BY,Philantomba monticola,4G5BY,,TRUE,FALSE,FALSE,1833,1
+Mammals,4J6KR,Pipistrellus kuhlii,4J6KR,,TRUE,FALSE,FALSE,,1
+Mammals,4N38B,Proteles cristata,4N38B,,TRUE,FALSE,FALSE,1921,1
+Mammals,4RM67,Rattus norvegicus,4RM67,,TRUE,FALSE,FALSE,,1
+Mammals,685RQ,Asellia arabica,685RQ,,TRUE,FALSE,FALSE,1893,1
+Mammals,6KF5B,Gerbillus andersoni,6KF5B,,TRUE,FALSE,FALSE,1959,1
+Mammals,6PPYF,Lepus europaeus,6PPYF,,TRUE,FALSE,FALSE,,1
+Mammals,KF8W,Balaenoptera physalus,KF8W,,TRUE,TRUE,TRUE,2000,1
+Mammals,SQFF,Ceratotherium simum,SQFF,,TRUE,FALSE,FALSE,,1

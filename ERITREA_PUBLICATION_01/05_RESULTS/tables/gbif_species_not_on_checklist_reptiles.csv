@@ -1,0 +1,18 @@
+group,speciesKey,species,cl_key,link_method,any_record,georeferenced,recent,last_year,n_records
+Reptiles,4QBM2,Ptyodactylus ragazzii,4QBM2,,TRUE,TRUE,TRUE,2018,22
+Reptiles,6P37H,Latastia longicaudata,6P37H,,TRUE,TRUE,TRUE,2018,14
+Reptiles,TK42,Chamaeleo africanus,TK42,,TRUE,TRUE,TRUE,2018,11
+Reptiles,3KNFS,Hemidactylus tropidolepis,3KNFS,,TRUE,FALSE,TRUE,1997,7
+Reptiles,4MKPD,Pristurus rupestris,4MKPD,,TRUE,TRUE,TRUE,2006,4
+Reptiles,64CL6,Acanthocercus guentherpetersi,64CL6,,TRUE,TRUE,TRUE,2017,4
+Reptiles,4QBLQ,Ptyodactylus hasselquistii,4QBLQ,,TRUE,FALSE,FALSE,1939,3
+Reptiles,556CB,Telescopus dhara,556CB,,TRUE,TRUE,TRUE,2018,3
+Reptiles,ZKNK,Crocodylus niloticus,ZKNK,,TRUE,TRUE,FALSE,1943,3
+Reptiles,38LQF,Echis carinatus,38LQF,,TRUE,FALSE,FALSE,,2
+Reptiles,3ZXM8,Mesalina rubropunctata,3ZXM8,,TRUE,FALSE,FALSE,,1
+Reptiles,4VK5K,Scincus hemprichii,4VK5K,,TRUE,FALSE,FALSE,,1
+Reptiles,6Q2KX,Letheobia jubana,6Q2KX,,TRUE,FALSE,FALSE,,1
+Reptiles,76CRY,Pelomedusa galeata,76CRY,,TRUE,FALSE,FALSE,,1
+Reptiles,76CSF,Pelomedusa subrufa,76CSF,,TRUE,TRUE,FALSE,1834,1
+Reptiles,7DW9Y,Uromastyx macfadyeni,7DW9Y,,TRUE,FALSE,FALSE,,1
+Reptiles,VC3BP,Telescopus somalicus,VC3BP,,TRUE,FALSE,FALSE,,1

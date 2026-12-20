@@ -118,9 +118,13 @@ map_panel <- function(var, title) {
     geom_sf(data = grid_c[grid_c[[var]] > 0, ], aes(fill = .data[[var]]), colour = "white", linewidth = 0.25) +
     geom_sf(data = eritrea, fill = NA, colour = INK2, linewidth = 0.3) +
     scale_fill_gradientn(colours = SEQ, trans = "log10", labels = label_comma(), name = NULL) +
+    scale_x_continuous(labels = function(x) paste0(x, "\u00b0E")) +
+    scale_y_continuous(labels = function(x) paste0(x, "\u00b0N")) +
     labs(title = title) +
-    theme_void(base_size = 9) +
+    theme_minimal(base_size = 8) +
     theme(plot.title = element_text(face = "bold", size = 10, colour = INK),
+          axis.text = element_text(colour = INK2, size = 6), axis.title = element_blank(),
+          panel.grid = element_line(colour = GRID, linewidth = 0.2),
           legend.position = "bottom", legend.key.width = unit(1.2, "cm"), legend.key.height = unit(0.25, "cm"),
           legend.text = element_text(colour = INK2))
 }

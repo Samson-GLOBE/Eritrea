@@ -1,0 +1,12 @@
+step,rule,description,removed,remaining,dataset
+0,raw_download,All records in the GBIF download,,40215,all
+1,kingdom_out_of_scope,"Not Animalia, Plantae or Fungi (or kingdom missing)",521,39694,species_core
+2,living_or_fossil,"LIVING_SPECIMEN (gardens, seed banks) or FOSSIL_SPECIMEN",2666,37028,species_core
+3,tracking_dataset,Animal-tracking dataset (repeated positions of few individuals),1148,35880,species_core
+4,not_species_level,Identified above species level or species name missing,4204,31676,species_core
+5,no_coordinates,Coordinates missing,16744,14932,spatial_terrestrial
+6,invalid_coordinates,"CoordinateCleaner: invalid, zero or equal lat/lon",63,14869,spatial_terrestrial
+7,centroid_or_institution,Within buffer of capital/country centroid/institution/GBIF HQ,861,14008,spatial_terrestrial
+8,uncertainty_gt_10km,coordinateUncertaintyInMeters > 10 km,570,13438,spatial_terrestrial
+9,not_on_land,More than 2 km from Eritrean land (set aside, not deleted),871,12567,spatial_terrestrial
+10,duplicate,"Same species, coordinates (4 dp) and date; specimen kept",1954,10613,spatial_terrestrial

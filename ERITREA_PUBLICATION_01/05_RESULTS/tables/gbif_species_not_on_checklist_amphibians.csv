@@ -1,0 +1,11 @@
+group,speciesKey,species,cl_key,link_method,any_record,georeferenced,recent,last_year,n_records
+Amphibians,4VQ86,Sclerophrys blanfordii,4VQ86,,TRUE,TRUE,TRUE,2018,64
+Amphibians,77DNK,Phrynobatrachus natalensis,77DNK,,TRUE,TRUE,TRUE,2017,29
+Amphibians,4VQ8P,Sclerophrys kerinyagae,4VQ8P,,TRUE,FALSE,FALSE,1970,10
+Amphibians,4VQ8G,Sclerophrys dodsoni,4VQ8G,,TRUE,FALSE,TRUE,1997,3
+Amphibians,6MMS3,Hylarana baramica,6MMS3,,TRUE,FALSE,FALSE,,3
+Amphibians,XV4W,Conraua beccarii,XV4W,,TRUE,FALSE,FALSE,1905,2
+Amphibians,4VQ8M,Sclerophrys gutturalis,4VQ8M,,TRUE,FALSE,FALSE,1970,1
+Amphibians,57DRC,Tomopterna delalandii,57DRC,,TRUE,FALSE,FALSE,,1
+Amphibians,5CBC9,Xenopus laevis,5CBC9,,TRUE,TRUE,FALSE,1895,1
+Amphibians,66BW3,Amietia delalandii,66BW3,,TRUE,FALSE,FALSE,,1

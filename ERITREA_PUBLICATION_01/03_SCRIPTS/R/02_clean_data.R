@@ -185,7 +185,7 @@ rules_spatial <- list(
   list("invalid_coordinates",    "f_cc_invalid",   "CoordinateCleaner: invalid, zero or equal lat/lon"),
   list("centroid_or_institution","f_cc_centroid",  "Within buffer of capital/country centroid/institution/GBIF HQ"),
   list("uncertainty_gt_10km",    "f_uncertainty",  "coordinateUncertaintyInMeters > 10 km"),
-  list("not_on_land",            "not_land_tmp",   "More than 2 km from Eritrean land (kept in occ_offshore.csv)")
+  list("not_on_land",            "not_land_tmp",   "More than 2 km from Eritrean land (set aside, not deleted)")
 )
 occ[, not_land_tmp := !on_land]
 
