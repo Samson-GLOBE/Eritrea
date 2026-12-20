@@ -53,7 +53,18 @@ lists$mammals <- mdd[!is.na(er_status) & extinct != 1 & domestic != 1,
     kingdom_hint = "Animalia", source = "Mammal Diversity Database v2.5")]
 
 # ---- 2. Reptiles: Reptile Database search page ---------------------------------------
+# NOTE: the three saved web pages (Reptile Database, Avibase, AmphibiaWeb) are NOT
+# redistributed in the public repository (third-party content). If a page is
+# missing, the species list already extracted from it (checklist_<group>.csv,
+# included in the repository) is reused, so the analysis still reproduces.
+reuse_list <- function(group_file) {
+  f <- file.path(cl_dir, group_file)
+  if (!file.exists(f)) stop("Neither the saved page nor ", group_file, " is available.")
+  message("Saved page not found - reusing ", group_file)
+  fread(f)[, .(group, name_source, status, kingdom_hint, source)]
+}
 rdb_file <- file.path(raw_dir, "reptile_database_search_Eritrea_2026-12-19.html")
+if (!file.exists(rdb_file)) { lists$reptiles <- reuse_list("checklist_reptiles.csv") } else {
 rdb_txt  <- paste(readLines(rdb_file, encoding = "UTF-8", warn = FALSE), collapse = "\n")
 rdb_names <- unique(regmatches(rdb_txt, gregexpr("<em>[A-Z][a-z]+ [a-z-]+</em>", rdb_txt))[[1]])
 rdb_names <- gsub("</?em>", "", rdb_names)
@@ -62,6 +73,7 @@ if (length(rdb_names) != n_expected) warning("Reptile names parsed (", length(rd
                                              ") differ from page total (", n_expected, ")")
 lists$reptiles <- data.table(group = "Reptiles", name_source = rdb_names, status = "certain",
                              kingdom_hint = "Animalia", source = "The Reptile Database (accessed 2026-12-19)")
+}
 
 # ---- 3. Vascular plants: WCVP, area ERI -----------------------------------------------
 wcvp_zip <- file.path(raw_dir, "wcvp.zip")
@@ -106,7 +118,7 @@ if (file.exists(avi_file)) {
     status = fifelse(grepl("Rare/Accidental", stat), "vagrant",
              fifelse(grepl("Introduced", stat), "introduced", "certain")),
     kingdom_hint = "Animalia", source = "Avibase, Clements 2026 (saved 2026-12-19)")
-} else message("Bird checklist file not found - birds skipped")
+} else lists$birds <- reuse_list("checklist_birds.csv")
 
 # ---- 5. Amphibians: AmphibiaWeb page saved in a browser ---------------------------------
 aw_file <- file.path(raw_dir, "amphibiaweb_Eritrea_2026-12-19.html")
@@ -118,7 +130,7 @@ if (file.exists(aw_file)) {
   if (length(aw_names) != n_aw) warning("Amphibian names parsed (", length(aw_names), ") differ from page total (", n_aw, ")")
   lists$amphibians <- data.table(group = "Amphibians", name_source = aw_names, status = "certain",
     kingdom_hint = "Animalia", source = "AmphibiaWeb (saved 2026-12-19)")
-} else message("Amphibian checklist file not found - amphibians skipped")
+} else lists$amphibians <- reuse_list("checklist_amphibians.csv")
 
 # ---- 6. Harmonise names with the GBIF backbone (cached) ------------------------------
 cl <- rbindlist(lists)

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Eritrea Eco-Intelligence, Publication 01: code and derived data for a national assessment of gaps in open biodiversity occurrence data for Eritrea"
+type: software
+authors:
+  - family-names: Solomon
+    given-names: Samson Mikael
+    orcid: "https://orcid.org/0009-0002-2109-3560"
+    affiliation: "Instituto de Investigación en Cambio Global (IICG-URJC), Universidad Rey Juan Carlos"
+repository-code: "https://github.com/Samson-GLOBE/Eritrea-eco-intelligence"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-20
+keywords: [Eritrea, GBIF, biodiversity informatics, sampling bias, data gaps]
+references:
+  - type: dataset
+    title: "GBIF Occurrence Download (19 December 2026)"
+    authors:
+      - name: GBIF.org
+    doi: 10.15468/dl.w85pdy

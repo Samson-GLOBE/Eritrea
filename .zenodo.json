@@ -1,0 +1,18 @@
+{
+  "title": "Eritrea Eco-Intelligence, Publication 01: code and derived data for a national assessment of gaps in open biodiversity occurrence data for Eritrea",
+  "upload_type": "software",
+  "description": "Reproducible R workflow, decision logs, name-matching tables, national checklists (as used) and result tables for the study 'Historical, highland and roadside: a national assessment of gaps in open biodiversity occurrence data for Eritrea'. The raw occurrence data are not included; they are available from GBIF (GBIF Occurrence Download, doi:10.15468/dl.w85pdy). Run the scripts in ERITREA_PUBLICATION_01/03_SCRIPTS in numeric order (see 08_DOCUMENTATION/reproducibility.md).",
+  "creators": [
+    {
+      "name": "Solomon, Samson Mikael",
+      "affiliation": "Instituto de Investigación en Cambio Global (IICG-URJC), Universidad Rey Juan Carlos, Móstoles, Spain",
+      "orcid": "0009-0002-2109-3560"
+    }
+  ],
+  "keywords": ["Eritrea", "GBIF", "biodiversity informatics", "sampling bias", "data gaps", "Wallacean shortfall", "Horn of Africa", "R"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.15468/dl.w85pdy", "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "doi"}
+  ],
+  "language": "eng"
+}

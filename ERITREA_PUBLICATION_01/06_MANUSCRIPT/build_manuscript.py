@@ -123,6 +123,43 @@ tableS5 = md_table(["Dataset", "Publisher", "Country", "Records", "% of records"
                    [[r["datasetTitle"], r["publisher"], r["publisher_country"], fmt(r["records"]), fmt(r["pct_records"], 1)]
                     for r in s5], ["l", "l", "l", "r", "r"])
 
+
+# Journal name abbreviations (BIOSIS/ISO 4 style, as required by the journal)
+JOURNAL_ABBR = {
+    "Methods in Ecology and Evolution": "Methods Ecol. Evol.",
+    "Annual Review of Ecology, Evolution, and Systematics": "Annu. Rev. Ecol. Evol. Syst.",
+    "Rendiconti Lincei. Scienze Fisiche e Naturali": "Rend. Lincei Sci. Fis. Nat.",
+    "Biogeographia – The Journal of Integrative Biogeography": "Biogeographia",
+    "Botanical Journal of the Linnean Society": "Bot. J. Linn. Soc.",
+    "International Journal of Climatology": "Int. J. Climatol.",
+    "Global Ecology and Biogeography": "Glob. Ecol. Biogeogr.",
+    "Biodiversity and Conservation": "Biodivers. Conserv.",
+    "Biodiversity Informatics": "Biodivers. Inform.",
+    "Ecological Informatics": "Ecol. Inform.",
+    "Ecological Applications": "Ecol. Appl.",
+    "Ecological Indicators": "Ecol. Indic.",
+    "Ecology and Evolution": "Ecol. Evol.",
+    "Biological Conservation": "Biol. Conserv.",
+    "Biological Reviews": "Biol. Rev.",
+    "African Invertebrates": "Afr. Invertebr.",
+    "Journal of Mammalogy": "J. Mammal.",
+    "Journal of Biogeography": "J. Biogeogr.",
+    "Systematic Biology": "Syst. Biol.",
+    "Nature Communications": "Nat. Commun.",
+    "Scientific Reports": "Sci. Rep.",
+    "Scientific Data": "Sci. Data",
+    "Tropical Zoology": "Trop. Zool.",
+    "PLoS Biology": "PLoS Biol.",
+    "PLOS Biology": "PLoS Biol.",
+    "PLOS ONE": "PLoS ONE",
+    "The Condor": "Condor",
+}
+def abbreviate(line):
+    for full in sorted(JOURNAL_ABBR, key=len, reverse=True):
+        if f". {full} " in line:
+            return line.replace(f". {full} ", f". {JOURNAL_ABBR[full]} ", 1)
+    return line
+
 # ---------------- References ----------------
 refs = json.load(open(OUT / "references_verified.json", encoding="utf8"))
 manual_refs = {
@@ -191,7 +228,7 @@ def fix_title(line):
 ref_lines = []
 for k in used:
     if k in refs:
-        ref_lines.append(fix_title(refs[k]))
+        ref_lines.append(abbreviate(fix_title(refs[k])))
     elif k in manual_refs:
         ref_lines.append(manual_refs[k])
     else:
@@ -282,4 +319,33 @@ for marker in ["**Table 1.**", "**Table 2.**", "**Table 3.**", "# Figure legends
 (OUT / "_docx_source.md").write_text(docx_full + PB + "# Figures" + figs, encoding="utf8")
 subprocess.run(["pandoc", str(OUT / "_docx_source.md"), "-o", str(OUT / "manuscript_draft.docx")], check=True)
 (OUT / "_docx_source.md").unlink()
+
+# ---------------- Journal layout in the .docx ----------------
+from docx import Document
+from docx.shared import Pt
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+d = Document(str(OUT / "manuscript_draft.docx"))
+for st in d.styles:
+    try:
+        if st.font is not None and st.name in ("Normal", "Body Text", "First Paragraph", "Compact", "Bibliography",
+                                               "Abstract", "Block Text", "Table"):
+            st.font.size = Pt(12)
+            st.paragraph_format.line_spacing = 1.0
+            st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    except AttributeError:
+        pass
+in_legends = False
+for para in d.paragraphs:
+    if para.style.name.startswith("Heading"):
+        in_legends = para.text.strip().lower() == "figure legends"
+    elif in_legends:
+        para.paragraph_format.line_spacing = 2.0          # figure legends double spaced
+    para.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT   # no justification
+for t in d.tables:                                        # tables double spaced
+    for row in t.rows:
+        for cell in row.cells:
+            for para in cell.paragraphs:
+                para.paragraph_format.line_spacing = 2.0
+d.save(str(OUT / "manuscript_draft.docx"))
+print("Applied journal layout: 12 pt, single spacing, left aligned; tables and legends double spaced")
 print("Wrote manuscript_draft.md, abstract.md, manuscript_draft.docx")

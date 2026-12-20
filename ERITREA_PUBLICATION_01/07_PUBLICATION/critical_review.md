@@ -7,9 +7,9 @@ The study is sound, reproducible and appropriately cautious. Its contribution is
 
 | # | Issue | Severity | Why it matters | Required correction | Status |
 |---|---|---|---|---|---|
-| 1 | Author name, affiliation, ORCID, contributions and acknowledgements are placeholders | Critical | Cannot submit without them | Samson completes; decides whether a supervisor or co-author should be included | WAITING FOR USER |
-| 2 | Code repository is private and has no archived DOI | Critical | The paper claims reproducibility; editors and reviewers must be able to see the code | Make the GitHub repo public (or create a public copy), archive a release on Zenodo, insert the DOI in "Data and code availability" | WAITING FOR USER (approval) |
-| 3 | Confirm no prior submission or publication, and declare the use of AI assistance if the journal or university requires it | Critical | Integrity requirement; journal asks for "Comments to the Editor" on prior submission | Samson confirms; follow URJC/journal AI-use policy | WAITING FOR USER |
+| 1 | Author name, affiliation, ORCID, contributions and acknowledgements are placeholders | Critical | Cannot submit without them | First author done 2026-12-20; co-author (supervisor or Daniel) and e-mail still to add | PARTLY DONE |
+| 2 | Code repository is private and has no archived DOI | Critical | The paper claims reproducibility; editors and reviewers must be able to see the code | Repo public; Zenodo metadata added; waiting for the Zenodo switch + release, then insert the DOI | PARTLY DONE |
+| 3 | Confirm no prior submission or publication, and declare the use of AI assistance if the journal or university requires it | Critical | Integrity requirement; journal asks for "Comments to the Editor" on prior submission | No-prior-submission confirmation and AI statement added (cover letter, Acknowledgements); check URJC policy | PARTLY DONE |
 | 4 | Accessibility and environment are confounded (highland roads) | Major | Reviewers may ask whether the elevation bias is "only" road bias | Already stated in the Discussion as unresolved. Optional extension: model sampling with both distance to road and elevation | Acknowledged |
 | 5 | Checklists differ in quality (e.g. AmphibiaWeb lists 17 amphibians, the national report 27; the Reptile Database search relies on text distributions) | Major | Completeness percentages depend on the denominator | Stated in Limitations. Optional: report completeness against national-report counts as a bound | Acknowledged |
 | 6 | Single-author MSc study on a country the author is from | Major (perception) | Editors value local expertise; a senior co-author can strengthen review outcomes | Consider inviting a supervisor; not required | Samson to decide |
@@ -17,7 +17,7 @@ The study is sound, reproducible and appropriately cautious. Its contribution is
 | 8 | Historical-only metric could reflect rare species | Major | Rarely recorded species are less likely to be re-recorded | **Fixed**: added S6 (species with ≥5 records up to 1990: 77.4% historical-only) | DONE |
 | 9 | Recent decline could reflect unpublished recent surveys | Minor | Alternative explanation | **Fixed**: added to Limitations | DONE |
 | 10 | Map lacked coordinates | Minor | Journals expect geographic reference on maps | **Fixed**: lat/long labels added to Figure 2 | DONE |
-| 11 | Reference style: journal names should use BIOSIS abbreviations; mixed title case | Minor | Journal style | Apply at revision or after acceptance (the editor may provide a template) | OPEN |
+| 11 | Reference style: journal names should use BIOSIS abbreviations; mixed title case | Minor | Journal style | **Fixed**: BIOSIS-style abbreviations applied | DONE |
 | 12 | Abstract length | Minor | Was ~380 words | **Fixed**: 289 words | DONE |
 | 13 | sampbias is stochastic; versions may differ between machines | Minor | Small differences in w if versions differ | Seed fixed; record package versions from Samson's run in reproducibility.md | OPEN |
 | 14 | Marine records separated but not analysed | Minor | Red Sea data are a distinct story | Stated as a limitation and a follow-up paper | Acknowledged |

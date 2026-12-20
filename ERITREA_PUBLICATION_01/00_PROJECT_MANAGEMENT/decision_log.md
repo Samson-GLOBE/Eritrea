@@ -28,4 +28,6 @@ Settled decisions are not reopened without new evidence.
 | D-023 | 2026-12-20 | Publisher country from the GBIF registry (dataset -> organisation), not the record field publishingCountry | publishingCountry reports Eritrea for eBird records; the registry lists no organisation in Eritrea | Agreed (evidence) |
 | D-024 | 2026-12-20 | Sensitivity S6: historical-only among species with >= 5 records up to 1990 | Rules out the rare-species artefact (77.4% vs 85.1%) | Agreed |
 | D-025 | 2026-12-20 | Reference years = journal issue year (not online-first) | Consistency (e.g. Bowler et al. 2025, Farooq et al. 2021, Moreno et al. 2023) | Agreed |
-| D-026 | 2026-12-20 | Target: Biodiversity Informatics, Biodiversity Diagnoses (no page charges); fallbacks Ecology and Evolution, African Journal of Ecology | Fit + no fees | Proposed - Samson to confirm |
+| D-026 | 2026-12-20 | Target: Biodiversity Informatics, Biodiversity Diagnoses (no page charges); fallbacks Ecology and Evolution, African Journal of Ecology | Fit + no fees | Accepted 2026-12-20 |
+| D-027 | 2026-12-20 | Public repo: code MIT, derived tables CC BY 4.0; saved third-party web pages and unpublished manuscript drafts kept local only (not in the public tree or the Zenodo archive) | Avoid redistributing third-party pages; avoid a de facto preprint before submission. Note: older commits still contain them | Proposed |
+| D-028 | 2026-12-20 | AI assistance disclosed in Acknowledgements and cover letter | Transparency; journal states no AI policy | Proposed - Samson to confirm against URJC rules |

@@ -16,3 +16,11 @@ ERITREA_PUBLICATION_01/02_DATA/external_data/*.tif
 # Large re-downloadable checklist sources
 ERITREA_PUBLICATION_01/02_DATA/external_data/checklists/raw/MDD_*.csv
 ERITREA_PUBLICATION_01/02_DATA/external_data/env/
+
+# Third-party web pages and unpublished manuscript drafts: kept locally, not public
+ERITREA_PUBLICATION_01/02_DATA/external_data/checklists/raw/*.html
+ERITREA_PUBLICATION_01/02_DATA/external_data/checklists/raw/*_files/
+ERITREA_PUBLICATION_01/06_MANUSCRIPT/manuscript_body.md
+ERITREA_PUBLICATION_01/06_MANUSCRIPT/manuscript_draft.*
+ERITREA_PUBLICATION_01/06_MANUSCRIPT/abstract.md
+ERITREA_PUBLICATION_01/07_PUBLICATION/cover_letter.md
