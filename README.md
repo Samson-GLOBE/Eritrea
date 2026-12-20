@@ -4,7 +4,7 @@ Reproducible, open-data research on Eritrea's biodiversity and environment, buil
 
 | Folder | Project | Status |
 |---|---|---|
-| `ERITREA_PUBLICATION_01/` | What do open biodiversity data know about Eritrea? Spatial, temporal, taxonomic and environmental gaps in GBIF-mediated records | Analyses complete; manuscript draft + submission package ready (author details and public code DOI pending) |
+| `ERITREA_PUBLICATION_01/` | What do open biodiversity data know about Eritrea? Spatial, temporal, taxonomic and environmental gaps in GBIF-mediated records | Analyses complete; manuscript draft  |
 
 Data: GBIF.org (19 December 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.w85pdy
 
